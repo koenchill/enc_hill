@@ -1,4 +1,4 @@
-# Cedar Hill AI/ML Early Warning System
+# Enc Hill AI/ML Early Warning System
 
 > **Clinical AI infrastructure for in-hospital deterioration prediction at Cedar Hill Regional Medical Center.**
 
