@@ -1,6 +1,6 @@
 # Enc Hill AI/ML Early Warning System
 
-> **Clinical AI infrastructure for in-hospital deterioration prediction at Enc Medical Center.**
+> **Clinical AI infrastructure for in-hospital deterioration prediction at Enc Hill Medical Center.**
 
 [![CI](https://github.com/cedarhill/early-warning-system/actions/workflows/lint_and_test.yml/badge.svg)](https://github.com/cedarhill/early-warning-system/actions)
 [![Model Gate](https://github.com/cedarhill/early-warning-system/actions/workflows/model_gate.yml/badge.svg)](https://github.com/cedarhill/early-warning-system/actions)
