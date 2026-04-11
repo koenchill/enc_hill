@@ -1,0 +1,23 @@
+environment: staging
+
+storage:
+  bronze_path: "s3://cedarhill-staging/bronze"
+  silver_path: "s3://cedarhill-staging/silver"
+  gold_path:   "s3://cedarhill-staging/gold"
+
+kafka:
+  bootstrap_servers: "kafka-staging:9092"
+  security_protocol: "SASL_SSL"
+
+ingestion:
+  fhir_poll_interval_seconds: 30
+  hl7v2_port: 2575
+
+scoring:
+  batch_interval_minutes: 5
+  realtime_enabled: true
+  shadow_mode: true                # shadow deployment active in staging
+
+logging:
+  level: INFO
+  format: json

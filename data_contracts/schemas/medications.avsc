@@ -1,0 +1,18 @@
+{
+  "type": "record",
+  "name": "MedicationAdministration",
+  "namespace": "org.cedarhill.ews",
+  "fields": [
+    {"name": "event_id",          "type": "string"},
+    {"name": "patient_mrn",       "type": "string"},
+    {"name": "encounter_id",      "type": "string"},
+    {"name": "admin_ts_utc",      "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "rxnorm_code",       "type": ["null","string"],  "default": null},
+    {"name": "drug_name",         "type": "string"},
+    {"name": "dose_value",        "type": ["null","float"],   "default": null},
+    {"name": "dose_unit",         "type": ["null","string"],  "default": null},
+    {"name": "route",             "type": ["null","string"],  "default": null},
+    {"name": "source_system",     "type": "string"},
+    {"name": "ingestion_ts_utc",  "type": {"type": "long", "logicalType": "timestamp-millis"}}
+  ]
+}

@@ -1,0 +1,59 @@
+# ── Core ──────────────────────────────────────────────────────────────────────
+python-dotenv==1.0.0
+pydantic==2.6.4
+pydantic-settings==2.2.1
+structlog==24.1.0
+tenacity==8.2.3
+
+# ── Data / ETL ────────────────────────────────────────────────────────────────
+pandas==2.2.1
+pyarrow==15.0.2
+delta-spark==3.1.0
+fhir.resources==7.1.0          # FHIR R4 Python models
+hl7==0.4.5                     # HL7 v2 parsing
+confluent-kafka==2.3.0
+fastavro==1.9.4                # Avro schema + serialization
+
+# ── PHI De-identification ─────────────────────────────────────────────────────
+presidio-analyzer==2.2.354
+presidio-anonymizer==2.2.354
+
+# ── Feature Store ─────────────────────────────────────────────────────────────
+feast==0.38.0
+redis==5.0.3
+
+# ── ML / Modeling ─────────────────────────────────────────────────────────────
+scikit-learn==1.4.1
+xgboost==2.0.3
+lightgbm==4.3.0
+shap==0.45.0
+mlflow==2.11.1
+optuna==3.6.1
+
+# ── Data Quality ──────────────────────────────────────────────────────────────
+great-expectations==0.18.13
+
+# ── Serving ───────────────────────────────────────────────────────────────────
+fastapi==0.110.1
+uvicorn==0.29.0
+httpx==0.27.0
+
+# ── Orchestration ─────────────────────────────────────────────────────────────
+apache-airflow==2.9.0
+apache-airflow-providers-amazon==8.18.0
+
+# ── Infrastructure ────────────────────────────────────────────────────────────
+boto3==1.34.69
+hvac==2.1.0                    # HashiCorp Vault client
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest==8.1.1
+pytest-cov==5.0.0
+pytest-asyncio==0.23.6
+faker==24.3.0
+synthea-python==0.1.0          # Synthea synthetic patient wrapper
+
+# ── Linting / Formatting ──────────────────────────────────────────────────────
+ruff==0.3.5
+black==24.3.0
+mypy==1.9.0

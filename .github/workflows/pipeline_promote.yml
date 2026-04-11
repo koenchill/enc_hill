@@ -1,0 +1,41 @@
+name: Pipeline Environment Promotion
+
+on:
+  push:
+    branches: [staging]          # dev→staging auto
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: "Target environment"
+        required: true
+        default: "staging"
+        type: choice
+        options: [staging, production]
+
+jobs:
+  promote:
+    runs-on: ubuntu-22.04
+    environment: ${{ github.event.inputs.target_env || 'staging' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -r requirements.txt
+
+      - name: Integration tests against synthetic data
+        env:
+          APP_ENV: ${{ github.event.inputs.target_env || 'staging' }}
+          PHI_HMAC_SALT: ${{ secrets.PHI_HMAC_SALT }}
+          KAFKA_BOOTSTRAP_SERVERS: ${{ secrets.KAFKA_BOOTSTRAP_SERVERS }}
+        run: pytest tests/ -v -m "not slow" --tb=short
+
+      - name: Validate infrastructure config
+        run: python scripts/validate_env_config.py --env ${{ github.event.inputs.target_env || 'staging' }}
+
+      - name: Deploy Airflow DAGs
+        if: success()
+        run: scripts/deploy_dags.sh ${{ github.event.inputs.target_env || 'staging' }}
+
+      - name: Smoke test inference endpoint
+        if: success()
+        run: python scripts/smoke_test_inference.py --env ${{ github.event.inputs.target_env || 'staging' }}

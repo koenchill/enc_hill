@@ -1,0 +1,22 @@
+environment: development
+
+storage:
+  bronze_path: "s3://cedarhill-dev/bronze"
+  silver_path: "s3://cedarhill-dev/silver"
+  gold_path:   "s3://cedarhill-dev/gold"
+
+kafka:
+  bootstrap_servers: "localhost:9092"
+  security_protocol: "PLAINTEXT"
+
+ingestion:
+  fhir_poll_interval_seconds: 60
+  hl7v2_port: 2575
+
+scoring:
+  batch_interval_minutes: 15       # tighter in dev for faster iteration
+  realtime_enabled: false          # enable in staging+
+
+logging:
+  level: DEBUG
+  format: json

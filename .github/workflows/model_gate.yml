@@ -1,0 +1,54 @@
+name: Model Promotion Gate
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "MLflow run_id to evaluate for promotion"
+        required: true
+      model_name:
+        description: "Registered model name (e.g. ch_ews_12h)"
+        required: true
+      label_window_hours:
+        description: "Label window (4, 12, or 24)"
+        required: true
+        default: "12"
+
+jobs:
+  model-gate:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -r requirements.txt
+
+      - name: Download evaluation artifacts from MLflow
+        env:
+          MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+        run: |
+          python scripts/download_eval_artifacts.py \
+            --run-id ${{ github.event.inputs.run_id }} \
+            --output-dir /tmp/eval_artifacts
+
+      - name: Check performance thresholds
+        run: |
+          python scripts/check_promotion_gate.py \
+            --metrics-path /tmp/eval_artifacts/metrics.json \
+            --thresholds-path config/model_thresholds.yaml
+
+      - name: Check fairness thresholds
+        run: |
+          python scripts/check_promotion_gate.py \
+            --metrics-path /tmp/eval_artifacts/fairness_report.json \
+            --mode fairness \
+            --thresholds-path config/model_thresholds.yaml
+
+      - name: Run model behavioral tests
+        env:
+          MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+          CHAMPION_ALIAS: ${{ github.event.inputs.run_id }}
+        run: pytest tests/model_behavioral/ -v
+
+      - name: Gate summary
+        run: echo "All gates passed for run ${{ github.event.inputs.run_id }}"

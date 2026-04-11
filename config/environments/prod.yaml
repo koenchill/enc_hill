@@ -1,0 +1,23 @@
+environment: production
+
+storage:
+  bronze_path: "s3://cedarhill-datalake/bronze"
+  silver_path: "s3://cedarhill-datalake/silver"
+  gold_path:   "s3://cedarhill-datalake/gold"
+
+kafka:
+  bootstrap_servers: "kafka-prod:9092"
+  security_protocol: "SASL_SSL"
+
+ingestion:
+  fhir_poll_interval_seconds: 10
+  hl7v2_port: 2575
+
+scoring:
+  batch_interval_minutes: 5
+  realtime_enabled: true
+  shadow_mode: false
+
+logging:
+  level: WARNING
+  format: json

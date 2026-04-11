@@ -1,0 +1,20 @@
+{
+  "type": "record",
+  "name": "VitalSigns",
+  "namespace": "org.cedarhill.ews",
+  "doc": "Inbound vital signs record from EHR via HL7 or FHIR Observation",
+  "fields": [
+    {"name": "event_id",          "type": "string",           "doc": "UUID — unique per observation event"},
+    {"name": "patient_mrn",       "type": "string",           "doc": "MRN — treated as PHI; stripped in Silver"},
+    {"name": "encounter_id",      "type": "string"},
+    {"name": "timestamp_utc",     "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "heart_rate",        "type": ["null","float"],   "default": null},
+    {"name": "systolic_bp",       "type": ["null","float"],   "default": null},
+    {"name": "diastolic_bp",      "type": ["null","float"],   "default": null},
+    {"name": "respiratory_rate",  "type": ["null","float"],   "default": null},
+    {"name": "spo2",              "type": ["null","float"],   "default": null},
+    {"name": "temperature_c",     "type": ["null","float"],   "default": null},
+    {"name": "source_system",     "type": "string",           "doc": "EHR system identifier"},
+    {"name": "ingestion_ts_utc",  "type": {"type": "long", "logicalType": "timestamp-millis"}, "doc": "Pipeline ingestion time"}
+  ]
+}

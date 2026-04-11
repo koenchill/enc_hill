@@ -1,0 +1,37 @@
+name: Lint and Test
+
+on:
+  push:
+    branches: [dev, staging, main]
+  pull_request:
+    branches: [dev, staging, main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install ruff black mypy
+      - run: ruff check .
+      - run: black --check .
+
+  unit-tests:
+    runs-on: ubuntu-22.04
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -r requirements.txt
+      - name: Run unit tests
+        env:
+          APP_ENV: development
+          PHI_HMAC_SALT: ci-test-salt
+          DATA_LAKE_BRONZE_PATH: /tmp/bronze
+          DATA_LAKE_SILVER_PATH: /tmp/silver
+          DATA_LAKE_GOLD_PATH:   /tmp/gold
+        run: pytest tests/unit/ tests/data_contracts/ -v --cov --cov-report=xml
+      - uses: codecov/codecov-action@v4
+        with: {files: coverage.xml}

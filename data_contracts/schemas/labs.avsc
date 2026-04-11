@@ -1,0 +1,24 @@
+{
+  "type": "record",
+  "name": "LabResult",
+  "namespace": "org.cedarhill.ews",
+  "doc": "Inbound lab result from LIS via FHIR DiagnosticReport or HL7 ORU",
+  "fields": [
+    {"name": "event_id",          "type": "string"},
+    {"name": "patient_mrn",       "type": "string"},
+    {"name": "encounter_id",      "type": "string"},
+    {"name": "order_id",          "type": "string"},
+    {"name": "result_ts_utc",     "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "loinc_code",        "type": "string",           "doc": "LOINC code for the test"},
+    {"name": "display_name",      "type": "string"},
+    {"name": "value_numeric",     "type": ["null","float"],   "default": null},
+    {"name": "value_string",      "type": ["null","string"],  "default": null},
+    {"name": "unit",              "type": ["null","string"],  "default": null},
+    {"name": "reference_range",   "type": ["null","string"],  "default": null},
+    {"name": "abnormal_flag",     "type": {"type": "enum", "name": "AbnFlag",
+                                   "symbols": ["NORMAL","LOW","HIGH","CRITICAL_LOW","CRITICAL_HIGH","UNKNOWN"]},
+                                  "default": "UNKNOWN"},
+    {"name": "source_system",     "type": "string"},
+    {"name": "ingestion_ts_utc",  "type": {"type": "long", "logicalType": "timestamp-millis"}}
+  ]
+}

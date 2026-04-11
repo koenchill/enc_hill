@@ -1,0 +1,17 @@
+{
+  "type": "record",
+  "name": "ClinicalNote",
+  "namespace": "org.cedarhill.ews",
+  "doc": "Clinical note — NLP PHI scrubbing REQUIRED before Silver",
+  "fields": [
+    {"name": "event_id",          "type": "string"},
+    {"name": "patient_mrn",       "type": "string"},
+    {"name": "encounter_id",      "type": "string"},
+    {"name": "note_ts_utc",       "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "note_type",         "type": "string",           "doc": "e.g. nursing_note, progress_note, consult"},
+    {"name": "note_text",         "type": "string",           "doc": "Raw free text — contains PHI"},
+    {"name": "author_role",       "type": ["null","string"],  "default": null},
+    {"name": "source_system",     "type": "string"},
+    {"name": "ingestion_ts_utc",  "type": {"type": "long", "logicalType": "timestamp-millis"}}
+  ]
+}

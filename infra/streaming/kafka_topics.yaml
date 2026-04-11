@@ -1,0 +1,50 @@
+# Kafka topic definitions for CH-EWS
+# Apply with: scripts/create_kafka_topics.sh
+
+topics:
+  - name: raw.vitals
+    partitions: 6
+    replication_factor: 3
+    config:
+      retention.ms: 604800000        # 7 days raw retention
+      cleanup.policy: delete
+      compression.type: snappy
+
+  - name: raw.labs
+    partitions: 6
+    replication_factor: 3
+    config:
+      retention.ms: 604800000
+      cleanup.policy: delete
+
+  - name: raw.medications
+    partitions: 3
+    replication_factor: 3
+    config:
+      retention.ms: 604800000
+      cleanup.policy: delete
+
+  - name: raw.notes
+    partitions: 3
+    replication_factor: 3
+    config:
+      retention.ms: 86400000         # 1 day — notes are bulky
+      cleanup.policy: delete
+
+  - name: raw.admissions
+    partitions: 3
+    replication_factor: 3
+    config:
+      retention.ms: 2592000000      # 30 days — ADT events needed for cohort construction
+
+  - name: raw.unclassified
+    partitions: 2
+    replication_factor: 3
+    config:
+      retention.ms: 604800000
+
+  - name: dead.letter
+    partitions: 1
+    replication_factor: 3
+    config:
+      retention.ms: 2592000000      # 30 days for investigation

@@ -1,0 +1,26 @@
+name: Data Contract Tests
+
+on:
+  push:
+    paths:
+      - "data_contracts/**"
+      - "etl/**"
+      - "tests/data_contracts/**"
+
+jobs:
+  contract-tests:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -r requirements.txt
+      - name: Generate synthetic data
+        run: python scripts/generate_synthetic_data.py --n-patients 200
+      - name: Run data contract test suite
+        env:
+          APP_ENV: development
+          PHI_HMAC_SALT: ci-test-salt
+        run: pytest tests/data_contracts/ -v --tb=short
+      - name: Validate Avro schemas
+        run: python scripts/validate_schemas.py

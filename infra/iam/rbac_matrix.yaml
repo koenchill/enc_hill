@@ -1,0 +1,115 @@
+# RBAC Matrix — CH-EWS
+# Enforced at storage tier (S3 bucket policies), Kafka ACLs, and serving layer.
+
+roles:
+
+  data_engineer:
+    description: "ETL development and pipeline operations"
+    bronze:
+      read: true
+      write: true
+    silver:
+      read: true
+      write: true
+    gold:
+      read: true
+      write: true
+    feature_store:
+      read: true
+      write: true
+    model_registry:
+      read: true
+      write: false
+    inference_service:
+      invoke: false
+    audit_logs:
+      read: false
+
+  data_scientist:
+    description: "Model development and evaluation"
+    bronze:
+      read: false           # data scientists work on Silver+
+      write: false
+    silver:
+      read: true
+      write: false
+    gold:
+      read: true
+      write: false
+    feature_store:
+      read: true
+      write: true
+    model_registry:
+      read: true
+      write: true
+    inference_service:
+      invoke: false
+    audit_logs:
+      read: false
+
+  ml_ops:
+    description: "Production deployment and monitoring"
+    bronze:
+      read: true
+      write: false
+    silver:
+      read: true
+      write: false
+    gold:
+      read: true
+      write: false
+    feature_store:
+      read: true
+      write: false
+    model_registry:
+      read: true
+      write: true
+    inference_service:
+      invoke: true
+    audit_logs:
+      read: true
+
+  clinical_informatics:
+    description: "Clinical validation and governance sign-off"
+    bronze:
+      read: false
+      write: false
+    silver:
+      read: true            # de-identified only
+      write: false
+    gold:
+      read: true
+      write: false
+    feature_store:
+      read: true
+      write: false
+    model_registry:
+      read: true
+      write: false
+    inference_service:
+      invoke: false
+    audit_logs:
+      read: true
+
+  inference_service_account:
+    description: "Runtime service account for the inference pod"
+    bronze:
+      read: false
+      write: false
+    silver:
+      read: false
+      write: false
+    gold:
+      read: false
+      write: false
+    feature_store:
+      read: true            # online store only
+      write: false
+    model_registry:
+      read: true
+      write: false
+    inference_service:
+      invoke: true
+    audit_logs:
+      read: false
+      write: true           # writes prediction audit log

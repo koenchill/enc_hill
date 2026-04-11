@@ -1,0 +1,35 @@
+# ETL pipeline configuration
+etl:
+  bronze:
+    retention_days: 2555             # 7 years for HIPAA compliance
+    partition_by: ["source", "ingestion_date"]
+  silver:
+    deidentification_method: "safe_harbor"
+    nlp_phi_scrubber: "presidio"
+  gold:
+    feature_lookback_hours: 48
+    aggregation_windows: [1, 4, 12, 24, 48]
+
+# Feature store
+feature_store:
+  provider: feast
+  online_store: redis
+  offline_store: s3_parquet
+  ttl_hours: 72                       # online store TTL
+
+# Label generation
+labels:
+  outcome_event: "deterioration"      # ICU transfer | rapid_response | mortality_inpatient
+  lookahead_hours: [4, 12, 24]
+  exclusion_criteria:
+    - already_in_icu
+    - comfort_care_only
+    - age_under_18
+  minimum_observation_hours: 2        # patient must have ≥2h data before label window opens
+
+# Retraining triggers
+retraining:
+  drift_score_threshold: 0.15        # PSI or KS statistic
+  outcome_auroc_degradation: 0.05    # absolute drop from baseline
+  min_new_labeled_events: 200        # minimum new outcome events before retraining
+  human_approval_required: true

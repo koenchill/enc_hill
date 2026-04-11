@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.env
+*.env.*
+!.env.example
+
+# Data — NEVER commit patient data
+data/
+*.csv
+*.parquet
+*.jsonl
+*.avro
+!data_contracts/synthetic/samples/*.json  # synthetic only
+
+# Model artifacts — use registry instead
+*.pkl
+*.joblib
+*.pt
+*.onnx
+models/artifacts/
+
+# Notebooks — outputs only; strip before commit
+notebooks/**/*.ipynb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Terraform state — use remote backend
+infra/**/*.tfstate
+infra/**/*.tfstate.backup
+infra/**/.terraform/
+
+# MLflow local runs
+mlruns/
+mlartifacts/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db

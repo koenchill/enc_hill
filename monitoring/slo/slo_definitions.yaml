@@ -1,0 +1,51 @@
+# SLO Definitions — CH-EWS
+
+slos:
+  - name: data_freshness
+    description: "Vital signs data must arrive within 20 minutes of charting"
+    metric: max_lag_minutes_vitals
+    threshold: 20
+    window: 30_consecutive_minutes
+    severity: critical
+    alert_channel: pagerduty
+
+  - name: inference_latency
+    description: "p99 inference latency must be under 5 seconds"
+    metric: inference_latency_p99_seconds
+    threshold: 5
+    window: 5_minute_rolling
+    severity: high
+    alert_channel: slack
+
+  - name: model_auroc
+    description: "5-day rolling outcome AUROC must not fall below 0.75"
+    metric: outcome_auroc_12h_5day
+    threshold: 0.75
+    window: 5_day_rolling
+    severity: critical
+    alert_channel: pagerduty
+    triggers_rollback: true
+
+  - name: alert_precision
+    description: "PPV at operating threshold must not fall below 0.30"
+    metric: outcome_precision_12h_48h
+    threshold: 0.30
+    window: 48_hour_rolling
+    severity: high
+    alert_channel: slack
+
+  - name: alert_burden
+    description: "Average alert rate must not exceed 3 per bed per day"
+    metric: alerts_per_bed_per_day
+    threshold: 3
+    window: 24_hour_rolling
+    severity: high
+    alert_channel: slack
+
+  - name: pipeline_success
+    description: "Daily ETL pipeline must complete with <2% quarantine rate"
+    metric: bronze_quarantine_rate
+    threshold: 0.02
+    window: daily
+    severity: high
+    alert_channel: email

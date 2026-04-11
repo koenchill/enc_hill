@@ -1,0 +1,38 @@
+# Alert Manager Configuration
+# Controls how risk scores are translated into clinical alerts
+
+global:
+  max_alerts_per_bed_per_day: 3        # SLO threshold (see promotion_policy.md)
+  deduplication_window_minutes: 120    # suppress repeated alert for same encounter
+
+channels:
+  immediate_page:
+    description: "Direct page to bedside nurse and charge nurse"
+    delivery: pager
+    requires_acknowledgment: true
+    escalation_minutes: 10             # escalate to attending if unacknowledged
+
+  worklist_flag:
+    description: "Flag added to nurse worklist for review within 60 minutes"
+    delivery: ehr_worklist
+    requires_acknowledgment: false
+
+  dashboard_only:
+    description: "Low-risk flag visible in monitoring dashboard only"
+    delivery: dashboard
+    requires_acknowledgment: false
+
+suppression:
+  # Suppress alerts when clinical team has already been notified by another trigger
+  suppress_if_existing_rrt_open: true
+  suppress_if_icu_transfer_pending: true
+  suppress_if_comfort_care_order: true
+
+unit_overrides:
+  # Per-unit threshold adjustments (tuned after 30-day pilot)
+  # ED: higher sensitivity, lower threshold
+  ED:
+    high_threshold_override: 0.60
+  # Step-down: standard thresholds
+  3W: {}
+  4E: {}
