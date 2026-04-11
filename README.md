@@ -92,4 +92,4 @@ Feature branches → `dev` → `staging` → `main` (production-connected).
 
 ## License
 
-Proprietary. Cedar Hill Regional Medical Center. All rights reserved.
+Proprietary. Joseph K. Enchill. All rights reserved.
