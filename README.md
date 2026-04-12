@@ -9,7 +9,7 @@
 
 ## Overview
 
-This repository implements the full lifecycle of the Cedar Hill Early Warning System (CH-EWS):
+This repository implements the full lifecycle of the Early Warning System (CH-EWS):
 live EHR data ingestion → PHI de-identification → feature engineering → model training →
 real-time inference → clinical alert delivery → outcome monitoring → triggered retraining.
 
