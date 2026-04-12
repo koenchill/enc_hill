@@ -1,4 +1,4 @@
-# Pipeline Design — Cedar Hill Early Warning System
+# Pipeline Design — Early Warning System
 
 ## Pipeline Stages
 
